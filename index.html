@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buna House — Addis Ababa</title>
+<style>
+  :root{
+    --bg: #1c1410;
+    --bg-soft: #251b15;
+    --cream: #f3e6d3;
+    --rust: #c1622b;
+    --gold: #d9a441;
+    --line: rgba(243,230,211,0.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family: 'Georgia', 'Times New Roman', serif;
+    line-height:1.6;
+  }
+  .utility{font-family: 'Helvetica Neue', Arial, sans-serif; letter-spacing:0.12em; text-transform:uppercase; font-size:0.72rem;}
+
+  header{
+    position:fixed; top:0; left:0; right:0;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:1.4rem 6vw;
+    z-index:50;
+    background:linear-gradient(to bottom, rgba(28,20,16,0.95), rgba(28,20,16,0));
+  }
+  .logo{font-size:1.3rem; letter-spacing:0.05em; font-weight:bold; color:var(--cream);}
+  .logo span{color:var(--gold);}
+  nav a{
+    color:var(--cream); text-decoration:none; margin-left:2rem;
+  }
+  nav a:focus-visible, a:focus-visible, button:focus-visible{
+    outline:2px solid var(--gold); outline-offset:3px;
+  }
+
+  .hero{
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:0 6vw;
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 20%, rgba(193,98,43,0.25), transparent),
+      var(--bg);
+  }
+  .hero-eyebrow{color:var(--gold); margin-bottom:1.2rem;}
+  .hero h1{
+    font-size: clamp(2.8rem, 8vw, 6.5rem);
+    line-height:0.95;
+    font-weight:400;
+    max-width:14ch;
+  }
+  .hero h1 em{font-style:italic; color:var(--rust);}
+  .hero p{
+    max-width:38ch; margin-top:1.6rem; font-size:1.1rem; color:rgba(243,230,211,0.8);
+  }
+  .bean-trail{
+    position:absolute; right:6vw; top:50%; transform:translateY(-50%);
+    display:flex; flex-direction:column; gap:14px;
+    opacity:0.9;
+  }
+  .bean{
+    width:34px; height:22px; border-radius:50%;
+    background:linear-gradient(135deg, var(--gold), var(--rust));
+    position:relative;
+    animation: drift 6s ease-in-out infinite;
+  }
+  .bean::after{
+    content:''; position:absolute; top:50%; left:50%;
+    width:1px; height:70%; background:var(--bg);
+    transform:translate(-50%,-50%) rotate(20deg);
+  }
+  .bean:nth-child(2){animation-delay:1.2s; margin-left:18px;}
+  .bean:nth-child(3){animation-delay:2.4s;}
+  @keyframes drift{
+    0%,100%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(-10px) rotate(8deg);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .bean{animation:none;}
+  }
+  .scroll-cue{
+    position:absolute; bottom:2.5rem; left:6vw; color:rgba(243,230,211,0.6);
+  }
+
+  section{padding:7rem 6vw;}
+  .section-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:3rem; flex-wrap:wrap; gap:1rem;}
+  .section-head h2{font-size:clamp(2rem,4vw,3rem); font-weight:400;}
+  .section-head .utility{color:var(--gold);}
+
+  .ceremony{
+    background:var(--bg-soft);
+    display:grid; grid-template-columns: 1fr 1fr; gap:4rem; align-items:center;
+  }
+  .ceremony-steps{display:flex; flex-direction:column; gap:1.6rem;}
+  .step{display:flex; gap:1.2rem; align-items:flex-start; border-top:1px solid var(--line); padding-top:1.2rem;}
+  .step:first-child{border-top:none; padding-top:0;}
+  .step-label{color:var(--gold); font-style:italic; min-width:90px;}
+  .ceremony-visual{
+    aspect-ratio:1; border-radius:4px;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(217,164,65,0.35), transparent 60%),
+      linear-gradient(160deg, var(--rust), #5a2c12);
+    position:relative;
+  }
+  .ceremony-visual::after{
+    content:'☕'; font-size:5rem; position:absolute; bottom:1.5rem; right:1.5rem; opacity:0.85;
+  }
+
+  .menu{}
+  .menu-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1px; background:var(--line);}
+  .menu-item{
+    background:var(--bg); padding:2rem; transition: background 0.25s ease;
+    cursor:default;
+  }
+  .menu-item:hover, .menu-item:focus-within{background:var(--bg-soft);}
+  .menu-item-row{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:0.5rem;}
+  .menu-item-row h3{font-size:1.25rem; font-weight:400;}
+  .menu-item-row .price{color:var(--gold); font-family:'Helvetica Neue',Arial,sans-serif;}
+  .menu-item p{font-size:0.92rem; color:rgba(243,230,211,0.65); margin:0;}
+
+  .visit{
+    background:var(--bg-soft);
+    display:grid; grid-template-columns:1.2fr 1fr; gap:4rem;
+  }
+  .hours-row{display:flex; justify-content:space-between; border-top:1px solid var(--line); padding:0.9rem 0;}
+  .hours-row:first-child{border-top:none;}
+  .map-card{
+    border:1px solid var(--line); border-radius:4px; padding:2rem;
+    display:flex; flex-direction:column; gap:1.2rem; justify-content:center;
+  }
+  .btn{
+    align-self:flex-start;
+    background:var(--rust); color:var(--cream);
+    border:none; padding:0.9rem 1.8rem; border-radius:2px;
+    font-family:'Helvetica Neue',Arial,sans-serif; letter-spacing:0.06em; text-transform:uppercase; font-size:0.8rem;
+    cursor:pointer; transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .btn:hover{background:var(--gold); color:var(--bg); transform:translateY(-2px);}
+
+  footer{
+    padding:3rem 6vw; display:flex; justify-content:space-between; align-items:center;
+    border-top:1px solid var(--line); color:rgba(243,230,211,0.5); font-size:0.85rem;
+    flex-wrap:wrap; gap:1rem;
+  }
+
+  @media (max-width:760px){
+    .ceremony, .visit{grid-template-columns:1fr;}
+    nav{display:none;}
+    .bean-trail{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Buna <span>House</span></div>
+  <nav>
+    <a href="#ceremony">Ceremony</a>
+    <a href="#menu">Menu</a>
+    <a href="#visit">Visit</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-eyebrow utility">Addis Ababa · Est. 2019</div>
+  <h1>Coffee, the way <em>it began.</em></h1>
+  <p>Ethiopia gave the world coffee. Buna House brews it the traditional way — roasted fresh, poured slow, shared in good company.</p>
+  <div class="bean-trail" aria-hidden="true">
+    <div class="bean"></div>
+    <div class="bean"></div>
+    <div class="bean"></div>
+  </div>
+  <div class="scroll-cue utility">Scroll ↓</div>
+</section>
+
+<section class="ceremony" id="ceremony">
+  <div>
+    <div class="section-head" style="display:block;">
+      <div class="utility">The Ritual</div>
+      <h2>The Coffee Ceremony</h2>
+    </div>
+    <p style="color:rgba(243,230,211,0.75); max-width:48ch;">Every cup at Buna House follows the same three-part ritual passed down for generations — a quiet act of hospitality, not just a drink.</p>
+  </div>
+  <div class="ceremony-steps">
+    <div class="step">
+      <div class="step-label">Qurt</div>
+      <div>
+        <h3 style="font-weight:400; margin-bottom:0.3rem;">First pour</h3>
+        <p style="color:rgba(243,230,211,0.65); font-size:0.92rem;">Beans are roasted on-site over open flame, then ground by hand.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-label">Tona</div>
+      <div>
+        <h3 style="font-weight:400; margin-bottom:0.3rem;">Second pour</h3>
+        <p style="color:rgba(243,230,211,0.65); font-size:0.92rem;">Brewed in a clay jebena over coals, slow and unhurried.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-label">Baraka</div>
+      <div>
+        <h3 style="font-weight:400; margin-bottom:0.3rem;">Third pour</h3>
+        <p style="color:rgba(243,230,211,0.65); font-size:0.92rem;">The blessing round — shared last, lingered over longest.</p>
+      </div>
+    </div>
+  </div>
+  <div class="ceremony-visual" aria-hidden="true"></div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="section-head">
+    <div>
+      <div class="utility">On the Menu</div>
+      <h2>What we pour</h2>
+    </div>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-item" tabindex="0">
+      <div class="menu-item-row"><h3>Buna</h3><span class="price">60 ETB</span></div>
+      <p>Traditional black coffee, ceremony-poured.</p>
+    </div>
+    <div class="menu-item" tabindex="0">
+      <div class="menu-item-row"><h3>Macchiato</h3><span class="price">75 ETB</span></div>
+      <p>Espresso with a whisper of steamed milk.</p>
+    </div>
+    <div class="menu-item" tabindex="0">
+      <div class="menu-item-row"><h3>Spris</h3><span class="price">70 ETB</span></div>
+      <p>Layered avocado and mango juice, local favorite.</p>
+    </div>
+    <div class="menu-item" tabindex="0">
+      <div class="menu-item-row"><h3>Habesha Platter</h3><span class="price">220 ETB</span></div>
+      <p>Injera with shiro, gomen, and lentils.</p>
+    </div>
+    <div class="menu-item" tabindex="0">
+      <div class="menu-item-row"><h3>Tej</h3><span class="price">90 ETB</span></div>
+      <p>Honey wine, served chilled in a berele glass.</p>
+    </div>
+    <div class="menu-item" tabindex="0">
+      <div class="menu-item-row"><h3>Dabo Kolo</h3><span class="price">40 ETB</span></div>
+      <p>Spiced fried wheat snack, served with every round.</p>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div>
+    <div class="section-head" style="display:block;">
+      <div class="utility">Hours</div>
+      <h2>When we're open</h2>
+    </div>
+    <div>
+      <div class="hours-row"><span>Mon — Fri</span><span>7:00 — 21:00</span></div>
+      <div class="hours-row"><span>Saturday</span><span>8:00 — 22:00</span></div>
+      <div class="hours-row"><span>Sunday</span><span>9:00 — 20:00</span></div>
+    </div>
+  </div>
+  <div class="map-card">
+    <h3 style="font-weight:400;">Bole Road, Addis Ababa</h3>
+    <p style="color:rgba(243,230,211,0.65); font-size:0.92rem;">Two minutes from Edna Mall, behind the blue gate.</p>
+    <button class="btn">Get Directions</button>
+  </div>
+</section>
+
+<footer>
+  <div>Buna House © 2026</div>
+  <div class="utility">Designed &amp; built by Yabsira B.</div>
+</footer>
+
+</body>
+</html>
